@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Terra Ukraine - Тури</title>
+    <style>
+        :root {
+            --primary-green: #1b4d3e;
+            --accent-terra: #d66d36;
+            --bg-color: #fcfbf8;
+            --card-bg: #ffffff;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg-color); margin: 0; color: #333; }
+        
+        header { background: var(--primary-green); color: white; padding: 20px 0; text-align: center; }
+        header h1 { margin: 0; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; }
+        nav { margin-top: 15px; }
+        nav a { color: #ecf0f1; text-decoration: none; margin: 0 15px; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: var(--accent-terra); }
+
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        
+        .tour-card { 
+            background: var(--card-bg); 
+            margin-bottom: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            border-left: 5px solid var(--accent-terra); /* Кольоровий акцент зліва */
+            overflow: hidden; 
+        }
+        
+        .card-header { padding: 20px 25px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; }
+        .card-header h2 { margin: 0; font-size: 1.5rem; color: var(--primary-green); }
+        .price-badge { background: #e8f5e9; color: var(--primary-green); padding: 5px 15px; border-radius: 20px; font-weight: bold; border: 1px solid #c8e6c9; }
+        
+        .card-body { padding: 25px; }
+        .card-text { line-height: 1.7; color: #555; text-align: justify; }
+        
+        .btn-book { 
+            display: inline-block; margin-top: 20px; padding: 12px 35px; 
+            background: var(--accent-terra); color: white; text-decoration: none; 
+            border-radius: 4px; font-weight: 600; transition: background 0.3s; text-transform: uppercase; font-size: 0.9rem;
+        }
+        .btn-book:hover { background: #bf5b28; }
+
+        footer { background: var(--primary-green); color: white; text-align: center; padding: 20px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Terra Ukraine</h1>
+    <nav>
+        <a href="index.html">Карта</a>
+        <a href="tours.html">Тури</a>
+        <a href="contacts.html">Контакти</a>
+    </nav>
+</header>
+
+<div class="container" id="tours-list">
+    </div>
+
+<footer>
+    <p>© 2025 Terra Ukraine.</p>
+</footer>
+
+<script src="locations.js"></script>
+<script>
+    const container = document.getElementById('tours-list');
+    
+    locations.forEach(place => {
+        const html = `
+            <div class="tour-card">
+                <div class="card-header">
+                    <h2>${place.title}</h2>
+                    <span class="price-badge">${place.price}</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">${place.desc}</p>
+                    <a href="${place.link}" target="_blank" class="btn-book">Забронювати</a>
+                </div>
+            </div>
+        `;
+        container.innerHTML += html;
+    });
+</script>
+
+</body>
+</html>

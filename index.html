@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terra Ukraine - Головна</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        /* Еко-стиль: кольорова палітра */
+        :root {
+            --primary-green: #1b4d3e;  /* Лісовий зелений */
+            --accent-terra: #d66d36;   /* Теракотовий */
+            --bg-color: #fcfbf8;       /* Теплий паперовий фон */
+            --text-color: #2c3e50;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: var(--bg-color); color: var(--text-color); }
+        
+        header { background: var(--primary-green); color: white; padding: 20px 0; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; }
+        
+        nav { margin-top: 15px; }
+        nav a { color: #ecf0f1; text-decoration: none; margin: 0 15px; font-weight: 500; font-size: 1.1rem; transition: color 0.3s; }
+        nav a:hover { color: var(--accent-terra); }
+        
+        #hero { padding: 50px 20px; text-align: center; background-color: #e8e6df; }
+        #hero h2 { color: var(--primary-green); }
+
+        #map-section { padding: 0 20px 40px 20px; max-width: 1200px; margin: -30px auto 0; position: relative; z-index: 10; }
+        #map { height: 600px; width: 100%; border-radius: 12px; box-shadow: 0 10px 25px rgba(27, 77, 62, 0.15); border: 2px solid white; }
+        
+        footer { background: var(--primary-green); color: white; text-align: center; padding: 20px; margin-top: auto; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Terra Ukraine</h1>
+    <nav>
+        <a href="index.html">Карта</a>
+        <a href="tours.html">Тури</a>
+        <a href="contacts.html">Контакти</a>
+    </nav>
+</header>
+
+<section id="hero">
+    <h2>Відкрий для себе справжню Україну</h2>
+    <p>Інтерактивна карта найкращих еко-маршрутів та історичних місць</p>
+</section>
+
+<section id="map-section">
+    <div id="map"></div>
+</section>
+
+<footer>
+    <p>© 2025 Terra Ukraine. Всі права захищено.</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="locations.js"></script>
+
+<script>
+    const map = L.map('map').setView([49.0, 31.0], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: 'OpenStreetMap'
+    }).addTo(map);
+
+    locations.forEach(place => {
+        const marker = L.marker([place.lat, place.lng]).addTo(map);
+        marker.bindPopup(`
+            <div style="text-align: center; font-family: sans-serif;">
+                <h3 style="color: #1b4d3e; margin-bottom: 5px;">${place.title}</h3>
+                <p style="margin: 5px 0;"><b>${place.price}</b></p>
+                <a href="tours.html" style="color: #d66d36; font-weight: bold; text-decoration: none;">Детальніше</a>
+            </div>
+        `);
+    });
+</script>
+
+</body>
+</html>
